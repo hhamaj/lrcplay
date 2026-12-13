@@ -1,0 +1,9 @@
+#!/bin/sh
+# lrcplay'in o an söylenen satırı (~/.local/bin/lrcplay). lrcplay çalışmıyorsa ya da satır yoksa boş: modül gizlenir.
+# lrcplay satır değişince dosyayı yazıp SIGRTMIN+12 ile barı dürter (signal: 12); interval yalnızca ölü lrcplay'i temizler.
+f=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/lrcplay/bar
+[ -r "$f" ] || exit 0
+{ read -r pid; read -r st; read -r txt; } <"$f"
+[ -n "$pid" ] && [ -d "/proc/$pid" ] && [ -n "$txt" ] || exit 0
+case $st in play) i='♪' ;; pause) i='‖' ;; *) exit 0 ;; esac
+printf '%s %s\n' "$i" "$txt"

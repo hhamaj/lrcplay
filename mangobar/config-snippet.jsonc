@@ -1,0 +1,9 @@
+// mangobar: add "custom/lyrics" to a modules-* list (first of modules-right = next to the centre group)
+// and merge this block into config.jsonc. Point "exec" at wherever you put mangobar/lyrics.
+"custom/lyrics": {
+  "exec": "/path/to/lyrics",
+  "interval": 5,      // safety net only: clears stale text if lrcplay dies
+  "signal": 12,       // lrcplay sends SIGRTMIN+12 on every line change
+  "format": "{}",
+  "max-length": 400   // px; keep it from running into the centre group
+}
